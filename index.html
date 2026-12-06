@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>БЫ — Казино вторых шансов</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="stylesheets/style.css">
+</head>
+<body>
+
+  <section class="hero">
+    <!-- Заголовок -->
+    <header class="hero__header">
+      <h1 class="hero__title">БЫ</h1>
+      <p class="hero__subtitle">КАЗИНО ВТОРЫХ ШАНСОВ</p>
+    </header>
+
+   
+    <div class="hero__scene">
+
+      <!-- Здание казино -->
+      <div class="building">
+        <img
+          src="images/casino_building.svg"
+          onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='images/building.svg';}else if(this.dataset.tried==1){this.dataset.tried=2;this.src='images/casino.svg';}"
+          alt="Здание казино"
+          class="building__body">
+        <img
+          src="images/casino_building-stairs.svg"
+          onerror="this.style.display='none'"
+          alt=""
+          class="building__stairs">
+        <div class="building__door-light"></div>
+      </div>
+
+      <!-- Статичная лестница -->
+      <div class="steps-layer">
+  <img src="images/step_1.svg" alt="" class="step step--1">
+  <img src="images/step_2.svg" alt="" class="step step--2">
+  <img src="images/step_3.svg" alt="" class="step step--3">
+  <img src="images/step_4.svg" alt="" class="step step--4">
+  <img src="images/step_5.svg" alt="" class="step step--5">
+  <img src="images/step_6.svg" alt="" class="step step--6">
+  <img src="images/step_7.svg" alt="" class="step step--7">
+  <img src="images/step_8.svg" alt="" class="step step--8">
+  <img src="images/step_9.svg" alt="" class="step step--9">
+  <img src="images/step_10.svg" alt="" class="step step--10">
+  <img src="images/step_11.svg" alt="" class="step step--11">
+</div>
+ <!-- Рулетка -->
+   <div class="roulette">
+        <img src="images/roulette.svg" alt="Рулетка" class="roulette__base">
+        <div class="roulette__plane">
+          <div class="roulette__wheel"></div>
+          <div class="roulette__center"></div>
+        </div>
+        <div class="roulette__plane roulette__plane--ball">
+          <div class="roulette__ball-orbit">
+            <span class="roulette__ball"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Игровой автомат -->
+      <div class="slot">
+        <img src="images/slot-machine.svg" alt="Игровой автомат 777" class="slot__base">
+        <div class="slot__screen">
+          <div class="slot__reel slot__reel--1">
+            <div class="slot__strip"><span>7</span><span>7</span><span>7</span></div>
+          </div>
+          <div class="slot__reel slot__reel--2">
+            <div class="slot__strip"><span>7</span><span>7</span><span>7</span></div>
+          </div>
+          <div class="slot__reel slot__reel--3">
+            <div class="slot__strip"><span>7</span><span>7</span><span>7</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Часы -->
+      <div class="clocks-layer">
+        <div class="clock clock--top">
+          <img src="images/clock_1.svg" alt="" class="clock__base">
+          <div class="clock__face">
+            <span class="clock__hand clock__hand--minute"></span>
+            <span class="clock__hand clock__hand--hour"></span>
+          </div>
+        </div>
+
+        <div class="clock clock--middle">
+          <img src="images/clock_2.svg" alt="" class="clock__base">
+          <div class="clock__face">
+            <span class="clock__hand clock__hand--minute"></span>
+            <span class="clock__hand clock__hand--hour"></span>
+          </div>
+        </div>
+
+        <div class="clock clock--bottom">
+          <img src="images/clock_3.svg" alt="" class="clock__base">
+          <div class="clock__face">
+            <span class="clock__hand clock__hand--minute"></span>
+            <span class="clock__hand clock__hand--hour"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Игральные кубики -->
+      <div class="dice-layer">
+        <img src="images/dice_1.svg" alt="" class="dice dice--top-left">
+        <img src="images/dice_2.svg" alt="" class="dice dice--middle-right">
+        <img src="images/dice_3.svg" alt="" class="dice dice--center">
+        <img src="images/dice_4.svg" alt="" class="dice dice--bottom-left">
+        <img src="images/dice_5.svg" alt="" class="dice dice--bottom-right">
+      </div>
+
+      <!-- Фишки -->
+      <div class="chips-layer">
+        <!-- Падающие фишки -->
+        <img src="images/chip_1.svg" alt="" class="chip chip--1">
+        <img src="images/chip_2.svg" alt="" class="chip chip--2">
+        <img src="images/chip_3.svg" alt="" class="chip chip--3">
+        <img src="images/chip_4.svg" alt="" class="chip chip--4">
+        <img src="images/chip_5.svg" alt="" class="chip chip--5">
+        <img src="images/chip_6.svg" alt="" class="chip chip--6">
+        <img src="images/chip_7.svg" alt="" class="chip chip--7">
+        <img src="images/chip_8.svg" alt="" class="chip chip--8">
+
+        <!-- Фишки, лежащие внизу -->
+        <div class="chips-bottom">
+          <img src="images/chip_9.svg"  alt="" class="pile-chip pile-chip--9">
+          <img src="images/chip_10.svg" alt="" class="pile-chip pile-chip--10">
+          <img src="images/chip_11.svg" alt="" class="pile-chip pile-chip--11">
+          <img src="images/chip_12.svg" alt="" class="pile-chip pile-chip--12">
+          <img src="images/chip_13.svg" alt="" class="pile-chip pile-chip--13">
+          <img src="images/chip_14.svg" alt="" class="pile-chip pile-chip--14">
+          <img src="images/chip_15.svg" alt="" class="pile-chip pile-chip--15">
+          <img src="images/chip_16.svg" alt="" class="pile-chip pile-chip--16">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</body>
+</html>
+

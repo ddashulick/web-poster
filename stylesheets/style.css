@@ -1,0 +1,512 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'SSF Breakthrough', 'Black', sans-serif;
+  background-color: #bce3fa;
+  color: #464e54;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.hero {
+  position: relative;
+  width: 100%;              
+  aspect-ratio: 375 / 1060;  
+  overflow: hidden;
+  background-color: #bce3fa;
+}
+
+/*Заголовок*/
+.hero__header {
+  position: absolute;
+  top: 2.2%;
+  left: 5.5%;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.hero__title {
+  font-size: clamp(90px, 370vw, 150px);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.hero__subtitle {
+  margin-top: 6px;
+  font-size: clamp(15px, 3vw, 80px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero__scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.steps-layer  { position: absolute; inset: 0; z-index: 1; }
+.building     { position: absolute; z-index: 3; }
+.clocks-layer { position: absolute; inset: 0; z-index: 5; }
+.roulette     { position: absolute; z-index: 6; }
+.slot         { position: absolute; z-index: 7; }
+.dice-layer   { position: absolute; inset: 0; z-index: 8; }
+.chips-layer  { position: absolute; inset: 0; z-index: 9; }
+
+.hero__scene img {
+  position: absolute;
+  display: block;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+
+/* Лестница */
+.steps-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  --step-scale: 0.9;
+}
+
+.step--1 {
+  left:  calc(180 / 375 * 100%);
+  top:   calc(244 / 1060 * 100%);
+  width: calc(120 * var(--step-scale) / 375 * 100%);
+  z-index: 1;
+}
+
+.step--2 {
+  left:  calc(150 / 375 * 100%);
+  top:   calc(260 / 1060 * 100%);
+  width: calc(184 * var(--step-scale) / 375 * 100%);
+  z-index: 2;
+}
+
+.step--3 {
+  left:  calc(71 / 375 * 100%);
+  top:   calc(310 / 1060 * 100%);
+  width: calc(229 * var(--step-scale) / 375 * 100%);
+  z-index: 3;
+}
+
+.step--4 {
+  left:  calc(56 / 375 * 100%);
+  top:   calc(376 / 1060 * 100%);
+  width: calc(199 * var(--step-scale) / 375 * 100%);
+  z-index: 4;
+}
+
+.step--5 {
+  left:  calc(98 / 375 * 100%);
+  top:   calc(443 / 1060 * 100%);
+  width: calc(128 * var(--step-scale) / 375 * 100%);
+  z-index: 5;
+}
+
+.step--6 {
+  left:  calc(142 / 375 * 100%);
+  top:   calc(500 / 1060 * 100%);
+  width: calc(184 * var(--step-scale) / 375 * 100%);
+  z-index: 6;
+}
+
+.step--7 {
+  left:  calc(34 / 375 * 100%);
+  top:   calc(562 / 1060 * 100%);
+  width: calc(255 * var(--step-scale) / 375 * 100%);
+  z-index: 7;
+}
+
+.step--8 {
+  left:  calc(56 / 375 * 100%);
+  top:   calc(652 / 1060 * 100%);
+  width: calc(176 * var(--step-scale) / 375 * 100%);
+  z-index: 8;
+}
+
+
+.step--11 {
+  right: calc(2 / 375 * 100%);
+  top:   calc(760 / 1060 * 100%);
+  width: calc(350 * var(--step-scale) / 375 * 100%);
+  z-index: 9;
+}
+
+
+.step--9 {
+  right:  calc(0 / 375 * 100%);
+  top:   calc(850 / 1060 * 100%);
+  width: calc(460 * var(--step-scale) / 375 * 100%);
+  z-index: 10;
+}
+
+
+.step--10 {
+  left:  calc(2 / 375 * 100%);
+  top:   calc(980 / 1060 * 100%);
+  width: calc(410 * var(--step-scale) / 375 * 100%);
+  z-index: 11;
+}
+
+
+
+
+/*Здание казино*/
+.building {
+  top: 2%;
+  right: 0%;
+  width: 53%;
+  aspect-ratio: 1 / 1.1;
+  cursor: pointer;
+  transition: transform 0.35s ease;
+}
+
+.building__body {
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+}
+
+.building__stairs {
+  bottom: 0;
+  left: 14%;
+  width: 56%;
+  z-index: 1;
+}
+
+.building__door-light {
+  position: absolute;
+  bottom: 18%;
+  left: 34%;
+  width: 30%;
+  height: 22%;
+  background: radial-gradient(circle, rgba(255, 253, 208, 0.95) 0%, transparent 75%);
+  transform: skewX(-28deg);
+  opacity: 0.5;
+  z-index: 3;
+  transition: opacity 0.35s ease;
+}
+
+.building:hover { transform: translateY(-5px); }
+.building:hover .building__door-light { opacity: 1; }
+
+/* Рулетка  */
+.roulette {
+  position: absolute;
+  top: 41%;
+  left: -12%;
+  width: 63%;
+  aspect-ratio: 625 / 516;
+  overflow: hidden;
+}
+
+.roulette__base {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+}
+
+
+.roulette__plane {
+  display: none !important;
+}
+
+
+.roulette__plane--ball {
+  display: block !important;
+  position: absolute;
+  top: -12%;
+  left: -21%;
+  width: 120%;
+  height: 118%;
+  transform: rotate(11.5deg) scaleY(0.54);
+  border-radius: 50%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.roulette__ball-orbit {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: spin-ball 4.2s linear infinite;
+}
+
+/* шарик */
+.roulette__ball {
+  position: absolute;
+  top: 4.5%;
+  left: 50%;
+  width: 6.2%;
+  aspect-ratio: 1 / 1;
+  transform: translateX(-50%);
+  background-color: #e6e6e6;
+  border-radius: 50%;
+  box-shadow:
+    inset -3px -3px 0px #bdbdbd,
+    -5px 8px 0px rgba(75, 98, 38, 0.4);
+  animation: keep-ball-round 4.2s linear infinite;
+}
+
+@keyframes spin-ball {
+  from { transform: rotate(360deg); }
+  to   { transform: rotate(0deg); }
+}
+
+@keyframes keep-ball-round {
+  from { transform: translateX(-50%) rotate(0deg) scaleY(1.85) rotate(-11.5deg); }
+  to   { transform: translateX(-50%) rotate(360deg) scaleY(1.85) rotate(-11.5deg); }
+}
+/*7. Игровой автомат*/
+.slot {
+  top: 56.5%;
+  right: 4%;
+  width: 45%;
+  aspect-ratio: 564 / 862;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.slot:hover { transform: translateY(-4px); }
+
+.slot__base {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+}
+
+.slot__screen {
+  position: absolute;
+  top: 20.2%;
+  left: 17.8%;
+  width: 53.5%;
+  height: 21.5%;
+  display: flex;
+  gap: 2%;
+  transform: skewY(-5.5deg) rotate(0.5deg);
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.slot__reel {
+  flex: 1;
+  height: 100%;
+  border-radius: 12% / 45%;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(180deg, #cfd3d4 0%, #ffffff 22%, #ffffff 78%, #cfd3d4 100%);
+  box-shadow: inset 2px 0 4px rgba(0, 0, 0, 0.12);
+}
+
+.slot__strip {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 300%;
+}
+
+.slot__strip span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 33.333%;
+  font-family: 'Times New Roman', Georgia, serif;
+  font-weight: 900;
+  font-size: clamp(22px, 6.5vw, 100px);
+  color: #f61108;
+  line-height: 1;
+  transform: skewX(-6deg);
+  padding-right: 4%;
+}
+
+.slot:hover .slot__strip {
+  animation: spin-reel 0.75s cubic-bezier(0.25, 1, 0.4, 1) forwards;
+}
+
+@keyframes spin-reel {
+  0%   { transform: translateY(0%); }
+  100% { transform: translateY(-66.666%); }
+}
+
+/* Часы*/
+.clock {
+  position: absolute;
+  aspect-ratio: 263 / 243;
+  pointer-events: none;
+}
+
+.clock__base {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 1;
+}
+
+.clock__face {
+  position: absolute;
+  top: 13%;
+  width: 72%;
+  height: 74%;
+  background-color: #b6d464;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.clock__face::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 17%;
+  height: 17%;
+  background-color: #e6e6e6;
+  border: 2px solid #c8c8c8;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+}
+
+.clock__hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  transform-origin: 50% 100%;
+  background-color: #dcdcdc;
+  border: 1.5px solid #c2c2c2;
+  border-radius: 99px;
+  z-index: 3;
+}
+
+.clock__hand--minute {
+  width: 8%;
+  height: 41%;
+  margin-left: -4%;
+  animation: tick-spin 4s linear infinite;
+}
+
+.clock__hand--hour {
+  width: 9%;
+  height: 27%;
+  margin-left: -4.5%;
+  animation: tick-spin 24s linear infinite;
+}
+
+.clock--top {
+  top: 21%;
+  left: 22.5%;
+  width: 22.5%;
+}
+.clock--top .clock__face {
+  left: 20%;
+  transform: rotate(-16deg) scaleX(0.84);
+}
+
+.clock--middle {
+  top: 42.5%;
+  right: 5%;
+  width: 22.5%;
+}
+.clock--middle .clock__face {
+  left: 8%;
+  transform: rotate(16deg) scaleX(0.84);
+}
+
+.clock--bottom {
+  top: 69.5%;
+  left: 11.5%;
+  width: 11.5%;
+}
+.clock--bottom .clock__face {
+  left: 8%;
+  transform: rotate(16deg) scaleX(0.84);
+}
+
+@keyframes tick-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Игральные кубики*/
+.dice {
+  pointer-events: none;
+  transform-origin: center center;
+}
+
+.dice--top-left     { top: 15.8%; left: 6.5%; width: 10.5%; animation: dice-spin-cw 14s linear infinite; }
+.dice--middle-right { top: 36.2%; right: 20%; width: 14%;   animation: dice-spin-ccw 18s linear infinite; }
+.dice--center       { top: 55.5%; left: 41%;  width: 18.5%; animation: dice-spin-cw 16s linear infinite; }
+.dice--bottom-left  { top: 71.5%; left: -3.5%; width: 13%;  animation: dice-float-left 4.5s ease-in-out infinite; }
+.dice--bottom-right { bottom: 3.5%; right: -1%; width: 13.5%; animation: dice-float-right 5s ease-in-out infinite; }
+
+@keyframes dice-spin-cw {
+  0%   { transform: translateY(0px) rotate(0deg); }
+  50%  { transform: translateY(-8px) rotate(180deg); }
+  100% { transform: translateY(0px) rotate(360deg); }
+}
+
+@keyframes dice-spin-ccw {
+  0%   { transform: translateY(0px) rotate(360deg); }
+  50%  { transform: translateY(-8px) rotate(180deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes dice-float-left {
+0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+50%      { transform: translate(0px, -8px) rotate(3deg); }
+}
+@keyframes dice-float-right {
+0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+50%      { transform: translate(2px, -8px) rotate(-4deg); }
+}
+/* Фишки*/
+.chip {
+animation: chip-fall 7s ease-in-out infinite;
+}
+.chip--1 { top: 10.5%; left: 22.5%; width: 17.5%; animation-duration: 6.5s; animation-delay: 0s; }
+.chip--2 { top: 25.5%; left: 2.5%;  width: 16%;   animation-duration: 7.5s; animation-delay: -1.8s; }
+.chip--3 { top: 28.0%; right: 6.5%; width: 14%;   animation-duration: 6.8s; animation-delay: -3.2s; }
+.chip--4 { top: 53.5%; left: 6.5%;  width: 11%;   animation-duration: 8.0s; animation-delay: -0.9s; }
+.chip--5 { top: 51.5%; right: 12.5%; width: 15.5%; animation-duration: 7.2s; animation-delay: -4.1s; }
+.chip--6 { top: 77.5%; left: 8%;    width: 10.5%; animation-duration: 6.6s; animation-delay: -2.4s; }
+.chip--7 { bottom: 8.5%; left: 2.5%; width: 25.5%; animation-duration: 8.2s; animation-delay: -1.3s; }
+.chip--8 { bottom: 8.5%; right: 10.5%; width: 21%; animation-duration: 7.8s; animation-delay: -3.7s; }
+@keyframes chip-fall {
+0%   { transform: translate(0px, -25px) rotate(-4deg); opacity: 0; }
+15%  { opacity: 1; }
+50%  { transform: translate(8px, 25px) rotate(4deg); }
+85%  { opacity: 1; }
+100% { transform: translate(-4px, 75px) rotate(-3deg); opacity: 0; }
+}
+.chips-bottom {
+position: absolute;
+inset: 0;
+}
+
+.pile-chip--9  { bottom: 0.4%; left: 10.5%; width: 28%; z-index: 1; }
+.pile-chip--10 { bottom: 2.0%; left: 11.5%; width: 28%; z-index: 2; }
+.pile-chip--11 { bottom: 3.7%; left: 10.5%; width: 27%; z-index: 3; }
+.pile-chip--12 { bottom: 0.2%; left: 37%;   width: 29%; z-index: 2; }
+.pile-chip--13 { bottom: 1.8%; left: 36%;   width: 28%; z-index: 3; }
+.pile-chip--14 { bottom: 3.4%; left: 38%;   width: 27%; z-index: 4; }
+.pile-chip--15 { bottom: 0.8%; right: 13%;  width: 28%; z-index: 3; }
+.pile-chip--16 { bottom: 3.2%; right: 16%;  width: 23%; z-index: 5; }
