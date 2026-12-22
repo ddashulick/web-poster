@@ -3,145 +3,161 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>БЫ — Казино вторых шансов</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <title>БЫ — казино вторых шансов</title>
   <link rel="stylesheet" href="stylesheets/style.css">
+  <link rel="stylesheet" href="stylesheets/media.css"> 
 </head>
 <body>
 
-  <section class="hero">
-    <!-- Заголовок -->
-    <header class="hero__header">
-      <h1 class="hero__title">БЫ</h1>
-      <p class="hero__subtitle">КАЗИНО ВТОРЫХ ШАНСОВ</p>
-    </header>
-
-   
-    <div class="hero__scene">
-
-      <!-- Здание казино -->
-      <div class="building">
-        <img
-          src="images/casino_building.svg"
-          onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='images/building.svg';}else if(this.dataset.tried==1){this.dataset.tried=2;this.src='images/casino.svg';}"
-          alt="Здание казино"
-          class="building__body">
-        <img
-          src="images/casino_building-stairs.svg"
-          onerror="this.style.display='none'"
-          alt=""
-          class="building__stairs">
-        <div class="building__door-light"></div>
-      </div>
-
-      <!-- Статичная лестница -->
-      <div class="steps-layer">
-  <img src="images/step_1.svg" alt="" class="step step--1">
-  <img src="images/step_2.svg" alt="" class="step step--2">
-  <img src="images/step_3.svg" alt="" class="step step--3">
-  <img src="images/step_4.svg" alt="" class="step step--4">
-  <img src="images/step_5.svg" alt="" class="step step--5">
-  <img src="images/step_6.svg" alt="" class="step step--6">
-  <img src="images/step_7.svg" alt="" class="step step--7">
-  <img src="images/step_8.svg" alt="" class="step step--8">
-  <img src="images/step_9.svg" alt="" class="step step--9">
-  <img src="images/step_10.svg" alt="" class="step step--10">
-  <img src="images/step_11.svg" alt="" class="step step--11">
-</div>
- <!-- Рулетка -->
-   <div class="roulette">
-        <img src="images/roulette.svg" alt="Рулетка" class="roulette__base">
-        <div class="roulette__plane">
-          <div class="roulette__wheel"></div>
-          <div class="roulette__center"></div>
-        </div>
-        <div class="roulette__plane roulette__plane--ball">
-          <div class="roulette__ball-orbit">
-            <span class="roulette__ball"></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Игровой автомат -->
-      <div class="slot">
-        <img src="images/slot-machine.svg" alt="Игровой автомат 777" class="slot__base">
-        <div class="slot__screen">
-          <div class="slot__reel slot__reel--1">
-            <div class="slot__strip"><span>7</span><span>7</span><span>7</span></div>
-          </div>
-          <div class="slot__reel slot__reel--2">
-            <div class="slot__strip"><span>7</span><span>7</span><span>7</span></div>
-          </div>
-          <div class="slot__reel slot__reel--3">
-            <div class="slot__strip"><span>7</span><span>7</span><span>7</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Часы -->
-      <div class="clocks-layer">
-        <div class="clock clock--top">
-          <img src="images/clock_1.svg" alt="" class="clock__base">
-          <div class="clock__face">
-            <span class="clock__hand clock__hand--minute"></span>
-            <span class="clock__hand clock__hand--hour"></span>
-          </div>
-        </div>
-
-        <div class="clock clock--middle">
-          <img src="images/clock_2.svg" alt="" class="clock__base">
-          <div class="clock__face">
-            <span class="clock__hand clock__hand--minute"></span>
-            <span class="clock__hand clock__hand--hour"></span>
-          </div>
-        </div>
-
-        <div class="clock clock--bottom">
-          <img src="images/clock_3.svg" alt="" class="clock__base">
-          <div class="clock__face">
-            <span class="clock__hand clock__hand--minute"></span>
-            <span class="clock__hand clock__hand--hour"></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Игральные кубики -->
-      <div class="dice-layer">
-        <img src="images/dice_1.svg" alt="" class="dice dice--top-left">
-        <img src="images/dice_2.svg" alt="" class="dice dice--middle-right">
-        <img src="images/dice_3.svg" alt="" class="dice dice--center">
-        <img src="images/dice_4.svg" alt="" class="dice dice--bottom-left">
-        <img src="images/dice_5.svg" alt="" class="dice dice--bottom-right">
-      </div>
-
-      <!-- Фишки -->
-      <div class="chips-layer">
-        <!-- Падающие фишки -->
-        <img src="images/chip_1.svg" alt="" class="chip chip--1">
-        <img src="images/chip_2.svg" alt="" class="chip chip--2">
-        <img src="images/chip_3.svg" alt="" class="chip chip--3">
-        <img src="images/chip_4.svg" alt="" class="chip chip--4">
-        <img src="images/chip_5.svg" alt="" class="chip chip--5">
-        <img src="images/chip_6.svg" alt="" class="chip chip--6">
-        <img src="images/chip_7.svg" alt="" class="chip chip--7">
-        <img src="images/chip_8.svg" alt="" class="chip chip--8">
-
-        <!-- Фишки, лежащие внизу -->
-        <div class="chips-bottom">
-          <img src="images/chip_9.svg"  alt="" class="pile-chip pile-chip--9">
-          <img src="images/chip_10.svg" alt="" class="pile-chip pile-chip--10">
-          <img src="images/chip_11.svg" alt="" class="pile-chip pile-chip--11">
-          <img src="images/chip_12.svg" alt="" class="pile-chip pile-chip--12">
-          <img src="images/chip_13.svg" alt="" class="pile-chip pile-chip--13">
-          <img src="images/chip_14.svg" alt="" class="pile-chip pile-chip--14">
-          <img src="images/chip_15.svg" alt="" class="pile-chip pile-chip--15">
-          <img src="images/chip_16.svg" alt="" class="pile-chip pile-chip--16">
-        </div>
-      </div>
-
+  <main class="poster">
+    <!-- падающие слова -->
+    <div class="words-layer words-back" aria-hidden="true">
+      <span class="word w-b1">удача</span>
+      <span class="word w-b2">заново</span>
+      <span class="word w-b3">переиграй судьбу</span>
+      <span class="word w-b4">повезло</span>
+      <span class="word w-b5">неслучившееся</span>
+      <span class="word w-b6">ещё раз</span>
+      <span class="word w-b7">однажды</span>
+      <span class="word w-b8">твой ход</span>
+      <span class="word w-b9">раунд</span>
+      <span class="word w-b10">зеро</span>
+      <span class="word w-b11">а вдруг</span>
+      <span class="word w-b12">измени ход</span>
+      <span class="word w-b13">не сейчас</span>
+      <span class="word w-b14">джекпот</span>
     </div>
-  </section>
+
+    <!-- верхний заголовок -->
+    <h1 class="title-by">БЫ</h1>
+
+    <!-- 1 бегущая строка-->
+    <div class="marquee marquee--top" aria-hidden="true">
+  <div class="marquee__track">
+    <span>казино вторых шансов &nbsp;•&nbsp; казино вторых шансов &nbsp;•&nbsp; казино вторых шансов &nbsp;•&nbsp;</span>
+    <span>казино вторых шансов &nbsp;•&nbsp; казино вторых шансов &nbsp;•&nbsp; казино вторых шансов &nbsp;•&nbsp;</span>
+  </div>
+</div>
+
+    <!--2 бегущая строка -->
+    <div class="marquee marquee--middle" aria-hidden="true">
+      <div class="marquee__track marquee__track--slow">
+        <span>вот бы всё изменить &nbsp;•&nbsp; вот бы всё изменить &nbsp;•&nbsp;</span>
+        <span>вот бы всё изменить &nbsp;•&nbsp; вот бы всё изменить &nbsp;•&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- 3 бегущая строка -->
+    <div class="marquee marquee--bottom" aria-hidden="true">
+      <div class="marquee__track marquee__track--fast">
+        <span>БЫ БЫ БЫ БЫ БЫ БЫ БЫ БЫ &nbsp;</span>
+        <span>БЫ БЫ БЫ БЫ БЫ БЫ БЫ БЫ &nbsp;</span>
+      </div>
+    </div>
+
+    <!-- дорога и дом -->
+    <picture>
+  <source media="(max-width: 768px)" srcset="images/road-mobile.svg">
+  <img src="images/road.svg" alt="" class="item road">
+</picture>
+    <img src="images/building.svg" alt="Здание казино" class="item building">
+
+  <!-- рулетка -->
+<div class="item roulette">
+  <img src="images/roulette.svg" alt="Рулетка" class="roulette__base">
+  <div class="roulette__oval">
+    <div class="roulette__orbit">
+      <img src="images/roulette-ball.svg" alt="" class="roulette__ball-img">
+    </div>
+  </div>
+</div>
+
+    <!-- часы -->
+    <div class="item clock clock--1">
+      <img src="images/clock-1.svg" alt="" class="clock__base">
+      <span class="clock__hand clock__hand--hour"></span>
+      <span class="clock__hand clock__hand--minute"></span>
+    </div>
+
+    <div class="item clock clock--4">
+      <img src="images/clock-4.svg" alt="" class="clock__base">
+      <span class="clock__hand clock__hand--hour"></span>
+      <span class="clock__hand clock__hand--minute"></span>
+    </div>
+
+    <div class="item clock clock--2">
+      <img src="images/clock-2.svg" alt="" class="clock__base">
+      <span class="clock__hand clock__hand--hour"></span>
+      <span class="clock__hand clock__hand--minute"></span>
+    </div>
+
+    <div class="item clock clock--3">
+      <img src="images/clock-3.svg" alt="" class="clock__base">
+      <span class="clock__hand clock__hand--hour"></span>
+      <span class="clock__hand clock__hand--minute"></span>
+    </div>
+
+    <!-- фишки на дороге -->
+<img src="images/chip-1.svg" alt="" class="item chip chip--on-road-1">
+<img src="images/chip-2.svg" alt="" class="item chip chip--on-road-2">
+
+<!-- падающие фишки -->
+<img src="images/chip-3.svg" alt="" class="item chip chip--fall-1">
+<img src="images/chip-4.svg" alt="" class="item chip chip--fall-2">
+<img src="images/chip-5.svg" alt="" class="item chip chip--fall-3">
+<img src="images/chip-6.svg" alt="" class="item chip chip--fall-4">
+<img src="images/chip-7.svg" alt="" class="item chip chip--fall-5">
+<img src="images/chip-8.svg" alt="" class="item chip chip--fall-6">
+    
+
+    <!-- падающие кубики -->
+    <img src="images/dice-1.svg" alt="" class="item dice dice--fall-1">
+    <img src="images/dice-2.svg" alt="" class="item dice dice--fall-2">
+    <img src="images/dice-3.svg" alt="" class="item dice dice--fall-3">
+    <img src="images/dice-4.svg" alt="" class="item dice dice--fall-4">
+    <img src="images/dice-5.svg" alt="" class="item dice dice--fall-5">
+  
+
+    <!-- автомат -->
+    <img src="images/slot-body.svg" alt="Игровой автомат 777" class="item slot-static">
+
+   <!--фишки -->
+  <img src="images/chip-9.svg" alt="" class="item pile pile--1">
+  <img src="images/chip-10.svg" alt="" class="item pile pile--2">
+  <img src="images/chip-12.svg" alt="" class="item pile pile--4">
+  <img src="images/chip-13.svg" alt="" class="item pile pile--5">
+  <img src="images/chip-14.svg" alt="" class="item pile pile--6">
+  <img src="images/chip-15.svg" alt="" class="item pile pile--7">
+  <img src="images/chip-16.svg" alt="" class="item pile pile--8">
+  <img src="images/chip-17.svg" alt="" class="item pile pile--9">
+  <img src="images/chip-18.svg" alt="" class="item pile pile--10">
+  <img src="images/chip-19.svg" alt="" class="item pile pile--11">
+  <img src="images/chip-20.svg" alt="" class="item pile pile--12">
+  <img src="images/chip-21.svg" alt="" class="item pile pile--13">
+  <img src="images/chip-22.svg" alt="" class="item pile pile--14">
+  <img src="images/chip-23.svg" alt="" class="item pile pile--15">
+  <img src="images/chip-24.svg" alt="" class="item pile pile--16">
+  <img src="images/chip-25.svg" alt="" class="item pile pile--17">
+
+
+
+    <!-- падающие слова-->
+    <div class="words-layer words-front" aria-hidden="true">
+      <span class="word w-f1">выигрыш</span>
+      <span class="word w-f2">ставка</span>
+      <span class="word w-f3">ва-банк</span>
+      <span class="word w-f4">проигрыш</span>
+      <span class="word w-f5">шанс</span>
+      <span class="word w-f6">риск</span>
+      <span class="word w-f7">могло быть</span>
+      <span class="word w-f8">неудача</span>
+      <span class="word w-f9">если бы</span>
+      <span class="word w-f10">вчерашний шанс</span>
+      <span class="word w-f11">не повезло</span>
+      <span class="word w-f12">всё иначе</span>
+      <span class="word w-f13">другой исход</span>
+    </div>
+  </main>
 
 </body>
 </html>
-
